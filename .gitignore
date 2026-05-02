@@ -1,0 +1,50 @@
+# macOS / editor noise
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Lean / Lake build products
+/.lake/
+.lake/
+.lakefile.olean
+*.olean
+*.ilean
+*.olean.lock
+*.olean.trace
+*.ilean.hash
+*.trace
+*.c
+*.o
+*.bc
+*.ll
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Native executable outputs
+/.lake/build/bin/
+
+# Rust build products for the Clarabel backend
+target/
+**/target/
+
+# Solver scratch/output files
+/solver/*.cbf
+/solver/*.sol
+/solver/*.json
+/solver/*.log
+/solver/*.task
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+*.lic

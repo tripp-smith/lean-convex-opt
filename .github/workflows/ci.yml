@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Check non-solver modules
+        run: |
+          lake env lean CvxLeanPortfolio/Basic.lean
+          lake env lean CvxLeanPortfolio/Markowitz.lean
+
+  solver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Run solver tests
+        run: |
+          scripts/check-solver.sh
+          lake build
+          lake test
+          lake exe portfolio
